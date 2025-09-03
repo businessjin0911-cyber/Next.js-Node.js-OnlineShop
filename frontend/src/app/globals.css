@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-montserrat), Arial, Helvetica, sans-serif;
+}
+
+@layer components {
+  .input-field {
+    @apply block w-full rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 focus:outline-none sm:text-sm;
+  }
+}
+
+.swiper-pagination-bullet {
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.6
+  ) !important; /* Màu nhạt hơn cho bullet không active */
+  opacity: 1 !important;
+  transition: all 0.3s ease;
+  border-radius: 50%; /* Đảm bảo nó luôn tròn */
+}
+
+.swiper-pagination-bullet-active {
+  background-color: white !important; /* Màu trắng cho bullet active */
+}
+
+/* Khi dùng dynamicBullets, các bullet không active sẽ tự động có scale nhỏ hơn.
+   Nếu bạn muốn tùy chỉnh scale đó: */
+.swiper-pagination-bullets-dynamic .swiper-pagination-bullet {
+  transform: scale(0.7); /* Ví dụ: làm các bullet phụ nhỏ hơn */
+}
+.swiper-pagination-bullets-dynamic .swiper-pagination-bullet-active-main,
+.swiper-pagination-bullets-dynamic .swiper-pagination-bullet-active-next,
+.swiper-pagination-bullets-dynamic .swiper-pagination-bullet-active-prev {
+  transform: scale(
+    1
+  ); /* Đảm bảo các bullet chính và lân cận có scale bình thường */
+}
+
+@layer utilities {
+  .truncate-2-lines {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* Có thể cần thêm word-break: break-word; tùy trường hợp */
+  }
+  .animate-slideDownAndFadeIn {
+    animation: slideDownAndFadeIn 0.3s ease-out forwards;
+  }
+
+  @keyframes slideDownAndFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-20px) translateX(0); /* Bắt đầu từ trên một chút */
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) translateX(0);
+    }
+  }
+
+  /* Hoặc một animation khác nếu bạn muốn nó trượt từ phải sang */
+  .animate-fadeInRight {
+    animation: fadeInRight 0.3s ease-out forwards;
+  }
+  @keyframes fadeInRight {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+}
+
+/* Áp dụng style cho nav-link bên trong một nav-item đang active */
+/* Style cho CNavItem active (Đã có từ trước) */
+.sidebar .nav-item .nav-link.active {
+  background-color: #ffffff;
+  color: #3c4b64;
+  font-weight: 600;
+}
+.sidebar .nav-item .nav-link.active .nav-icon {
+  color: currentColor;
+}
+
+/*
+ * Style cho CNavGroup active
+ * Chúng ta nhắm vào `.nav-group-toggle` là thẻ <a> chứa tên group.
+*/
+.sidebar .nav-group.active > .nav-group-toggle {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/*
+ * Đảm bảo icon của group active cũng có màu nhất quán.
+ * `currentColor` sẽ lấy màu từ `.nav-group-toggle` ở trên.
+*/
+.sidebar .nav-group.active > .nav-group-toggle .nav-icon {
+  color: currentColor;
+}
+
+/* Style cho hover */
+.sidebar .nav-item .nav-link:not(.active):hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/*
+ * Style hover cho group không active
+ * để người dùng biết có thể click vào.
+*/
+.sidebar .nav-group:not(.active) > .nav-group-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Style cho sidebar thu gọn */
+.sidebar.sidebar-narrow .nav-item .nav-link.active {
+  background-color: transparent;
+  border-left: 3px solid #3399ff;
+}
+.sidebar.sidebar-narrow .nav-item .nav-link.active,
+.sidebar.sidebar-narrow .nav-item .nav-link.active .nav-icon {
+  color: rgba(255, 255, 255, 0.87);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #cbd5e1; /* gray-300 */
+  border-radius: 3px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8; /* gray-400 */
+}
+
+.grabbable {
+  cursor: grab;
+  cursor: -webkit-grab;
+}
+
+.grabbable.grabbing {
+  cursor: grabbing;
+  cursor: -webkit-grabbing;
+}
+
+.prose img {
+  @apply w-full; /* Chiếm 100% chiều rộng của container cha */
+  @apply rounded-lg; /* Bo góc nhẹ cho hình ảnh */
+  @apply shadow-md; /* Thêm bóng đổ nhẹ để tạo chiều sâu */
+  @apply my-0; /* Reset margin-top and margin-bottom của chính thẻ img */
+  image-rendering: -webkit-optimize-contrast; /* Gợi ý cho trình duyệt ưu tiên độ tương phản */
+  image-rendering: crisp-edges;
+}
+
+.prose figure > img {
+  @apply my-0; /* Reset lại margin của ảnh bên trong figure */
+}
+
+.prose figcaption {
+  @apply mt-2 text-center text-sm text-gray-500;
+}
